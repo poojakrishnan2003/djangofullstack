@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Management System</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#4f46e5,#7c3aed,#2563eb,#06b6d4);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    overflow:hidden;
+    position:relative;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Background Circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(5px);
+    animation:float 8s ease-in-out infinite;
+}
+
+.c1{
+    width:140px;
+    height:140px;
+    top:8%;
+    left:8%;
+}
+
+.c2{
+    width:90px;
+    height:90px;
+    bottom:12%;
+    left:18%;
+    animation-delay:2s;
+}
+
+.c3{
+    width:180px;
+    height:180px;
+    top:15%;
+    right:8%;
+    animation-delay:4s;
+}
+
+.c4{
+    width:110px;
+    height:110px;
+    bottom:10%;
+    right:15%;
+    animation-delay:1s;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-25px);
+    }
+}
+
+/* Main Container */
+
+.container{
+    width:950px;
+    background:white;
+    border-radius:30px;
+    overflow:hidden;
+    display:flex;
+    box-shadow:0 25px 50px rgba(0,0,0,0.25);
+    animation:slideUp 1s ease;
+    z-index:10;
+}
+
+@keyframes slideUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Left Section */
+
+.left{
+    width:50%;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:white;
+    padding:60px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.left i{
+    font-size:110px;
+    margin-bottom:25px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.08);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+.left h1{
+    font-size:42px;
+    margin-bottom:15px;
+    text-shadow:0 0 20px rgba(255,255,255,0.4);
+}
+
+.left p{
+    font-size:18px;
+    line-height:1.7;
+}
+
+/* Right Section */
+
+.right{
+    width:50%;
+    padding:50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.right h2{
+    text-align:center;
+    color:#333;
+    margin-bottom:35px;
+    font-size:32px;
+}
+
+/* Login Cards */
+
+.login-card{
+    text-decoration:none;
+    background:#f8fafc;
+    padding:25px;
+    border-radius:20px;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    color:#333;
+    border:2px solid transparent;
+    transition:all .4s ease;
+}
+
+.login-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    border-color:#4f46e5;
+    box-shadow:
+    0 0 10px rgba(79,70,229,.3),
+    0 0 20px rgba(79,70,229,.2),
+    0 20px 30px rgba(0,0,0,.12);
+}
+
+.icon{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:32px;
+    transition:.4s;
+}
+
+.login-card:hover .icon{
+    transform:rotate(12deg) scale(1.15);
+}
+
+.admin-icon{
+    background:#4f46e5;
+}
+
+.user-icon{
+    background:#16a34a;
+}
+
+.text h3{
+    margin-bottom:6px;
+    font-size:22px;
+}
+
+.text p{
+    color:#666;
+    font-size:14px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:13px;
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.container{
+    flex-direction:column;
+    width:95%;
+}
+
+.left,
+.right{
+    width:100%;
+}
+
+.left{
+    padding:40px 20px;
+}
+
+.left h1{
+    font-size:32px;
+}
+
+.right{
+    padding:30px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Background -->
+<div class="circle c1"></div>
+<div class="circle c2"></div>
+<div class="circle c3"></div>
+<div class="circle c4"></div>
+
+<div class="container">
+
+    <!-- Left Section -->
+    <div class="left">
+
+        <i class="fas fa-users-cog"></i>
+
+        <h1>Employee Management System</h1>
+
+        <p>
+            Streamline employee records, manage workforce
+            efficiently, and provide secure access through
+            Admin and User portals.
+        </p>
+
+    </div>
+
+    <!-- Right Section -->
+    <div class="right">
+
+        <h2>Choose Login Type</h2>
+
+        <a href="{% url 'login' %}" class="login-card">
+
+            <div class="icon admin-icon">
+                <i class="fas fa-user-shield"></i>
+            </div>
+
+            <div class="text">
+                <h3>Admin Login</h3>
+                <p>Manage employees, records, reports and system operations.</p>
+            </div>
+
+        </a>
+
+        <a href="{% url 'userlogin' %}" class="login-card">
+
+            <div class="icon user-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="text">
+                <h3>User Login</h3>
+                <p>Access your employee account and personal information.</p>
+            </div>
+
+        </a>
+
+        <div class="footer">
+            © 2026 Employee Management System | All Rights Reserved
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

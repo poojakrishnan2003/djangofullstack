@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Employee</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff416c,#ff4b2b);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:450px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    color:#e63946;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    color:#555;
+    margin-bottom:30px;
+}
+
+.btn{
+    padding:12px 25px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+    text-decoration:none;
+}
+
+.delete-btn{
+    background:#e63946;
+    color:white;
+}
+
+.cancel-btn{
+    background:#6c757d;
+    color:white;
+    margin-left:10px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>🗑 Delete Employee</h2>
+
+    <p>
+        Are you sure you want to delete
+        <strong>{{ employee.name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn delete-btn">
+            Yes, Delete
+        </button>
+
+        <a href="" class="btn cancel-btn">
+            Cancel
+        </a>
+    </form>
+
+</div>
+
+</body>
+</html>

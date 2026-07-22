@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Employees</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+h2{
+    text-align:center;
+    color:#4f46e5;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+th{
+    background:#4f46e5;
+    color:white;
+}
+
+th,td{
+    padding:15px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+.update{
+    background:#10b981;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.delete{
+    background:#ef4444;
+    color:white;
+    padding:8px 15px;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.add{
+    display:inline-block;
+    margin-bottom:20px;
+    background:#4f46e5;
+    color:white;
+    padding:10px 20px;
+    text-decoration:none;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>👥 Employee Records</h2>
+
+<a href="http://127.0.0.1:8000/addemployee/" class="add">
+Add Employee
+</a>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Salary</th>
+<th>Email</th>
+<th>Actions</th>
+<th>Status</th>
+</tr>
+
+{% for emp in employees %}
+
+<tr>
+<td>{{ emp.id }}</td>
+<td>{{ emp.name }}</td>
+<td>{{ emp.department }}</td>
+<td>{{ emp.salary }}</td>
+<td>{{ emp.email }}</td>
+<td>{{ emp.is_blocked|yesno:"Blocked,Active" }}</td>
+
+<td>
+    <a href="{% url 'updateemployee' emp.id %}">Update</a>
+
+    <a href="{% url 'deleteemployee' emp.id %}">
+        Delete
+    </a>
+
+    {% if emp.is_blocked %}
+        <a href="{% url 'unblockemployee' emp.id %}">
+            Unblock
+        </a>
+    {% else %}
+        <a href="{% url 'blockemployee' emp.id %}">
+            Block
+        </a>
+    {% endif %}
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
